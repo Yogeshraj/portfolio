@@ -1,0 +1,62 @@
+---
+title: "Next.js App Router: Patterns for Production Applications"
+description: "Practical patterns and lessons learned from building production applications with Next.js App Router — server components, streaming, caching, and data fetching strategies."
+date: "2026-02-01"
+tags: ["Next.js", "React", "Server Components"]
+author: "Yogesh Raj Kabilan"
+coverImage: "/blog/nextjs-patterns.png"
+---
+
+The Next.js App Router represents a fundamental shift in how we think about React applications. After migrating two large production applications and building three new ones with App Router, here are the patterns that have stood the test of production traffic.
+
+## Server Components Are the Default
+
+The single most important mental model shift: **everything is a server component unless it needs to be a client component**. This means no useState, no useEffect, no event handlers — just data fetching, rendering, and composition.
+
+```tsx
+// app/products/page.tsx — Server Component
+async function ProductsPage() {
+  const products = await getProducts(); // Direct database query
+
+  return (
+    <div>
+      <h1>Products</h1>
+      <ProductGrid products={products} />
+      <ProductFilters /> {/* Client Component for interactivity */}
+    </div>
+  );
+}
+```
+
+## Data Fetching Patterns
+
+### Parallel Fetching
+
+```tsx
+async function Dashboard() {
+  const [user, stats, notifications] = await Promise.all([
+    getUser(),
+    getStats(),
+    getNotifications(),
+  ]);
+  // ...
+}
+```
+
+### Sequential When Dependent
+
+```tsx
+async function UserProfile({ userId }: { userId: string }) {
+  const user = await getUser(userId);
+  const posts = await getUserPosts(user.id); // Depends on user
+  // ...
+}
+```
+
+## Caching Strategy
+
+Use `unstable_cache` for expensive computations, `revalidatePath` for on-demand revalidation, and `revalidateTag` for fine-grained cache invalidation across related data.
+
+## The 80/20 Rule
+
+80% of your components should be server components. The remaining 20% — forms, interactive widgets, real-time features — are client components. This ratio keeps your JavaScript bundle lean and your application fast.

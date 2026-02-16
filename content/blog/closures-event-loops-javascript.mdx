@@ -1,0 +1,44 @@
+---
+title: "Closures, Event Loops, and the Hidden Mechanics of JavaScript"
+description: "A deep dive into JavaScript's closure mechanism, the event loop architecture, and how understanding these fundamentals can prevent subtle bugs in production applications."
+date: "2025-12-15"
+tags: ["JavaScript", "Fundamentals", "Performance"]
+author: "Yogesh Raj Kabilan"
+coverImage: "/blog/closures.png"
+---
+
+JavaScript's single-threaded nature is both its greatest strength and its most misunderstood characteristic. In this post, we'll explore how closures and the event loop work together to enable the asynchronous patterns we rely on every day.
+
+## Understanding Closures Beyond the Textbook
+
+Most developers can recite the definition: "a closure is a function that retains access to its lexical scope." But understanding closures at a deeper level means recognizing their implications for memory management, data privacy, and functional patterns.
+
+```javascript
+function createCounter(initialValue = 0) {
+  let count = initialValue;
+
+  return {
+    increment: () => ++count,
+    decrement: () => --count,
+    getCount: () => count,
+  };
+}
+```
+
+This isn't just a counter — it's a demonstration of encapsulation without classes. The `count` variable is completely private, accessible only through the returned methods.
+
+## The Event Loop: A Mental Model
+
+The event loop is often explained with diagrams of call stacks and task queues. While accurate, a more practical mental model focuses on **priority**:
+
+1. **Synchronous code** runs first, always
+2. **Microtasks** (Promises, queueMicrotask) run next
+3. **Macrotasks** (setTimeout, I/O) run last
+
+Understanding this priority system explains why `Promise.resolve().then(...)` always executes before `setTimeout(..., 0)`.
+
+## Practical Implications
+
+In React applications, these fundamentals manifest in subtle ways. State updates are batched (microtask-level), effects run after paint (macrotask-level), and closures in event handlers can capture stale state if you're not careful with dependency arrays.
+
+The key takeaway: **JavaScript's asynchronous behavior is deterministic**. Once you understand the event loop's priority system, "weird" behavior becomes predictable.

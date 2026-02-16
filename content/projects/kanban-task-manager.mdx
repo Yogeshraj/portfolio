@@ -1,0 +1,56 @@
+---
+title: "Kanban Task Management Platform"
+description: "Architected and built a real-time Kanban board application with drag-and-drop, real-time collaboration, and advanced filtering — used daily by a 50-person engineering team."
+problem: "The engineering team was using a patchwork of spreadsheets, Slack threads, and a legacy project tracker that lacked real-time updates. Task visibility was poor, sprint planning was manual, and there was no way to visualize workflow bottlenecks across teams."
+approach: "Designed a clean, performant Kanban interface from scratch using React with TypeScript. Implemented optimistic UI updates with drag-and-drop powered by dnd-kit for smooth interactions. Built real-time sync using WebSocket connections, ensuring multiple users could collaborate on the same board without conflicts. Added advanced filtering by assignee, priority, labels, and due dates. Architected the state layer using Zustand for client state and React Query for server synchronization."
+techStack:
+  - React
+  - TypeScript
+  - Next.js
+  - Zustand
+  - React Query
+  - dnd-kit
+  - WebSocket
+  - PostgreSQL
+  - Prisma
+impact:
+  - "Adopted by 50+ engineers across 4 teams within first month"
+  - "Sprint planning time reduced by 35%"
+  - "Real-time sync latency under 100ms"
+  - "Task completion visibility improved by 60%"
+  - "Zero-downtime deployment with optimistic updates"
+github: "https://github.com/Yogeshraj kabilan/kanban-board"
+liveUrl: ""
+coverImage: "/projects/kanban.png"
+order: 2
+---
+
+## Overview
+
+Built a full-featured Kanban task management platform designed for engineering teams who need real-time collaboration, flexible workflows, and clear visibility into project progress.
+
+## The Challenge
+
+The existing project management workflow was fragmented across multiple tools. Engineers were spending 30+ minutes per day just synchronizing task statuses across platforms. Sprint retrospectives revealed that poor task visibility was the number one pain point.
+
+## Solution Architecture
+
+### Drag-and-Drop Engine
+
+Implemented using dnd-kit for its accessibility-first approach and smooth animations. Cards can be moved between columns and reordered within columns with optimistic UI updates — the interface responds instantly while syncing with the server in the background.
+
+### Real-Time Collaboration
+
+WebSocket connections ensure that board updates are broadcast to all connected users within 100ms. Implemented conflict resolution using last-write-wins with visual indicators for concurrent edits.
+
+### Advanced Filtering
+
+Users can filter tasks by multiple dimensions simultaneously. Filters are persisted in URL params for shareable views, making sprint reviews and standups more efficient.
+
+### Performance
+
+Virtualized long lists using windowing techniques to maintain smooth scrolling even with 500+ tasks on a single board. Memoized expensive computations and minimized re-renders using React.memo and selective subscriptions.
+
+## Results
+
+The platform became the primary project management tool for the engineering organization within weeks of launch, replacing three separate tools and significantly improving cross-team visibility.

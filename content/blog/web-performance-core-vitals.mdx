@@ -1,0 +1,44 @@
+---
+title: "Web Performance Engineering: Beyond Lighthouse Scores"
+description: "Why chasing Lighthouse scores alone is insufficient, and how to build a comprehensive performance engineering practice using Real User Monitoring and data-driven optimization."
+date: "2026-01-20"
+tags: ["Performance", "Web Vitals", "Monitoring"]
+author: "Yogesh Raj Kabilan"
+coverImage: "/blog/performance.png"
+---
+
+A Lighthouse score of 100 means nothing if your real users are experiencing 5-second load times on 3G connections in Mumbai. In this post, I'll share the performance engineering approach I've developed over years of optimizing production applications.
+
+## Lab Data vs. Field Data
+
+Lighthouse runs in a controlled lab environment — consistent hardware, stable network, no extensions. Your users have none of these luxuries. The gap between lab and field metrics is where performance engineering actually happens.
+
+## The Metrics That Matter
+
+- **Largest Contentful Paint (LCP)**: When does the main content become visible?
+- **Interaction to Next Paint (INP)**: How responsive is the page to user input?
+- **Cumulative Layout Shift (CLS)**: Does the page jump around during load?
+
+These Core Web Vitals directly impact user experience and SEO rankings. But they're starting points, not final destinations.
+
+## Building a Performance Budget
+
+```
+JavaScript: < 200KB (compressed)
+CSS: < 50KB (compressed)
+Images: < 500KB (above the fold)
+LCP: < 2.5s (p75)
+INP: < 200ms (p75)
+CLS: < 0.1 (p75)
+```
+
+Performance budgets only work when they're enforced. I integrate them into CI/CD pipelines using tools like Lighthouse CI and custom Web Vitals reporting.
+
+## The Optimization Playbook
+
+1. **Measure first** — instrument with RUM before changing anything
+2. **Optimize the critical path** — what does the user see first?
+3. **Defer everything else** — lazy load, code split, prefetch intelligently
+4. **Monitor continuously** — performance is not a one-time fix
+
+The most impactful optimization is often the simplest: removing code that doesn't need to be there.

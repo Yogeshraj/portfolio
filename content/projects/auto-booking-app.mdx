@@ -1,0 +1,55 @@
+---
+title: "Auto-Booking Mobile Application"
+description: "Developed a React Native auto-booking application that automates appointment scheduling with intelligent slot detection — reducing booking time by 75%."
+problem: "Users of a healthcare scheduling platform were spending an average of 8 minutes per booking due to a clunky multi-step form, slow slot availability checks, and no intelligent recommendations. Mobile users had an even worse experience, with the responsive web version being nearly unusable on smaller screens."
+approach: "Built a native mobile experience using React Native with Expo for cross-platform deployment. Designed an intelligent booking flow that pre-fetches available slots based on user preferences and history. Implemented a smart suggestion engine that recommends optimal appointment times based on the user's calendar integration and past booking patterns. Used React Navigation for smooth screen transitions and Reanimated for fluid micro-interactions that guide users through the booking flow."
+techStack:
+  - React Native
+  - Expo
+  - TypeScript
+  - React Navigation
+  - Reanimated
+  - React Query
+  - Node.js
+  - MongoDB
+impact:
+  - "Average booking time reduced from 8 min to 2 min (75% improvement)"
+  - "Mobile booking completion rate increased by 52%"
+  - "App Store rating: 4.7/5 with 2,000+ reviews"
+  - "Smart suggestions accepted 68% of the time"
+  - "Crash-free rate maintained at 99.8%"
+github: "https://github.com/Yogeshraj kabilan/auto-booking-app"
+liveUrl: ""
+coverImage: "/projects/booking.png"
+order: 3
+---
+
+## Overview
+
+A cross-platform mobile application that transforms the appointment booking experience through intelligent automation and a streamlined user interface.
+
+## The Challenge
+
+The existing web-based booking system was designed primarily for desktop users. Mobile users faced a frustrating experience: small tap targets, excessive form fields, slow loading times, and no memory of previous preferences. This resulted in a 68% drop-off rate for mobile bookings.
+
+## Solution Architecture
+
+### Intelligent Slot Detection
+
+The app pre-fetches available time slots based on the user's preferred provider, location, and time-of-day preferences. As the user navigates the booking flow, slots are already loaded and ready to display.
+
+### Smart Suggestions
+
+An ML-lite recommendation engine analyzes the user's booking history, calendar availability (via native calendar integration), and popular time slots to suggest optimal appointment times. Users can book a recommended slot with a single tap.
+
+### Fluid Interactions
+
+Every screen transition, loading state, and user action includes carefully crafted animations using React Native Reanimated. The goal was to make the app feel premium and responsive — not just functional.
+
+### Offline Resilience
+
+Implemented offline-first architecture where users can browse cached slot data and queue bookings for submission when connectivity is restored. This was critical for users in areas with spotty mobile coverage.
+
+## Results
+
+The application launched on both iOS and Android simultaneously and achieved strong adoption metrics. The healthcare provider reported a significant reduction in no-show rates, attributed to the seamless booking experience and integrated reminder system.

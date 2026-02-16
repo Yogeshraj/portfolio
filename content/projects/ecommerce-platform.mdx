@@ -1,0 +1,58 @@
+---
+title: "E-Commerce Platform Performance Overhaul"
+description: "Led the frontend performance optimization of a large-scale e-commerce platform serving 2M+ monthly users, achieving a 40% improvement in Core Web Vitals."
+problem: "The platform's frontend had accumulated significant technical debt over 3 years. Lighthouse scores averaged 45, page load times exceeded 6 seconds on 3G, and the bundle size had ballooned to 2.4MB. Cart abandonment rates were climbing, directly correlating with poor performance metrics."
+approach: "Conducted a comprehensive performance audit using Lighthouse, WebPageTest, and custom Real User Monitoring (RUM). Implemented a phased optimization strategy: Phase 1 focused on critical rendering path optimization — code splitting, dynamic imports, and image optimization with next/image. Phase 2 addressed state management by migrating from a monolithic Redux store to targeted React Query caches. Phase 3 introduced edge caching, ISR for product pages, and prefetching for high-intent user flows."
+techStack:
+  - Next.js
+  - React
+  - TypeScript
+  - React Query
+  - Tailwind CSS
+  - Vercel Edge Functions
+  - Redis
+impact:
+  - "Lighthouse performance score: 45 → 94 (+109%)"
+  - "Largest Contentful Paint: 4.2s → 1.1s"
+  - "Bundle size reduced by 62% (2.4MB → 912KB)"
+  - "Cart abandonment rate decreased by 18%"
+  - "Page load time on 3G: 6.2s → 2.1s"
+github: "https://github.com/Yogeshraj kabilan/ecommerce-optimization"
+liveUrl: ""
+coverImage: "/projects/ecommerce.png"
+order: 1
+---
+
+## Overview
+
+This project involved a complete frontend performance overhaul of a high-traffic e-commerce platform. The platform serves over 2 million monthly active users and processes thousands of transactions daily.
+
+## The Challenge
+
+Performance had degraded significantly as the application grew. The monolithic frontend architecture made it difficult to identify bottlenecks, and the development team had prioritized feature delivery over performance optimization for several release cycles.
+
+Key issues included:
+
+- Oversized JavaScript bundles blocking the main thread
+- Unoptimized images accounting for 60% of page weight
+- Inefficient state management causing unnecessary re-renders
+- No server-side rendering for product catalog pages
+- Missing caching strategies at the edge
+
+## Solution Architecture
+
+### Phase 1: Critical Rendering Path
+
+Restructured the build pipeline to support granular code splitting. Implemented route-based and component-based lazy loading, ensuring that users only download the JavaScript needed for their current view.
+
+### Phase 2: State Management
+
+Migrated from a centralized Redux store to React Query for server state and lightweight context for UI state. This eliminated redundant API calls and reduced client-side memory usage by 40%.
+
+### Phase 3: Infrastructure
+
+Deployed Vercel Edge Functions for personalized content delivery. Implemented Incremental Static Regeneration (ISR) for product pages, reducing server response times from 800ms to under 50ms for cached pages.
+
+## Results
+
+The optimization effort delivered measurable business impact within the first quarter post-deployment, with continued improvements in user engagement and conversion metrics.

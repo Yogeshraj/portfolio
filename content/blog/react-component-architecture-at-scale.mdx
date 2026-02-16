@@ -1,0 +1,53 @@
+---
+title: "Scaling React Component Architecture: Patterns That Actually Work"
+description: "Battle-tested patterns for organizing React components in large-scale applications — from compound components to render delegation and beyond."
+date: "2026-01-05"
+tags: ["React", "Architecture", "TypeScript"]
+author: "Yogesh Raj Kabilan"
+coverImage: "/blog/react-architecture.png"
+---
+
+After working on React applications with 200+ components and teams of 10+ engineers, I've learned that the difference between a maintainable codebase and a tangled mess comes down to a few key architectural decisions made early.
+
+## The Component Spectrum
+
+Not all components are created equal. I categorize them into four tiers:
+
+- **Primitives**: Button, Input, Text — the atoms of your UI
+- **Composites**: SearchBar, UserCard — meaningful combinations of primitives
+- **Features**: ProductCatalog, CheckoutFlow — business logic containers
+- **Pages**: Route-level components that orchestrate features
+
+Each tier has different rules for state management, testing, and reusability.
+
+## Compound Components: The Underrated Pattern
+
+```tsx
+<DataTable data={users}>
+  <DataTable.Header>
+    <DataTable.Column field="name" sortable />
+    <DataTable.Column field="email" />
+    <DataTable.Column field="role" filterable />
+  </DataTable.Header>
+  <DataTable.Body
+    renderRow={(user) => (
+      <DataTable.Row key={user.id}>
+        <DataTable.Cell>{user.name}</DataTable.Cell>
+        <DataTable.Cell>{user.email}</DataTable.Cell>
+        <DataTable.Cell>{user.role}</DataTable.Cell>
+      </DataTable.Row>
+    )}
+  />
+</DataTable>
+```
+
+This pattern provides a clean API surface while keeping implementation details internal. The parent component manages shared state through context, and children consume only what they need.
+
+## The Rules I Follow
+
+1. **Co-locate by feature, not by type** — keep related components together
+2. **Extract hooks when logic is shared** — but not prematurely
+3. **Prop drilling is fine for 2-3 levels** — context is for deeply nested consumers
+4. **Server components are your new default** — client components are the exception
+
+These patterns have proven reliable across multiple production applications and team sizes.
